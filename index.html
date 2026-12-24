@@ -1234,16 +1234,30 @@
         c.restore();
       }
 
-      // Vector strokes for sparkler "2027" + heart in Scene 3 (normalized around center)
+      // Smooth multi-point vector strokes for sparkler "2027" + heart in Scene 3
       const SPARKLER_GLYPHS = [
+        // 2 (smooth arch into diagonal sweep and flat base)
+        [
+          [-0.46, -0.23], [-0.45, -0.28], [-0.41, -0.32], [-0.35, -0.34], [-0.29, -0.32],
+          [-0.25, -0.28], [-0.24, -0.22], [-0.27, -0.15], [-0.33, -0.08], [-0.40, -0.01],
+          [-0.47, 0.08], [-0.23, 0.08]
+        ],
+        // 0 (smooth closed oval)
+        [
+          [-0.01, -0.34], [-0.07, -0.32], [-0.11, -0.25], [-0.13, -0.13], [-0.11, -0.01],
+          [-0.07, 0.06], [-0.01, 0.08], [0.05, 0.06], [0.09, -0.01], [0.11, -0.13],
+          [0.09, -0.25], [0.05, -0.32], [-0.01, -0.34]
+        ],
         // 2
-        [[-0.46, -0.18], [-0.42, -0.32], [-0.28, -0.32], [-0.24, -0.18], [-0.46, 0.08], [-0.22, 0.08]],
-        // 0
-        [[-0.08, -0.32], [-0.14, -0.12], [-0.08, 0.08], [0.06, 0.08], [0.12, -0.12], [0.06, -0.32], [-0.08, -0.32]],
-        // 2
-        [[0.22, -0.18], [0.26, -0.32], [0.40, -0.32], [0.44, -0.18], [0.22, 0.08], [0.46, 0.08]],
-        // 7
-        [[0.56, -0.32], [0.76, -0.32], [0.62, 0.08]]
+        [
+          [0.21, -0.23], [0.22, -0.28], [0.26, -0.32], [0.32, -0.34], [0.38, -0.32],
+          [0.42, -0.28], [0.43, -0.22], [0.40, -0.15], [0.34, -0.08], [0.27, -0.01],
+          [0.20, 0.08], [0.44, 0.08]
+        ],
+        // 7 (graceful slight curve)
+        [
+          [0.54, -0.33], [0.76, -0.33], [0.72, -0.24], [0.68, -0.14], [0.64, -0.03], [0.61, 0.08]
+        ]
       ];
 
       function drawSparkler2027(c, w, h, progress, timeSec, alpha) {
@@ -1308,6 +1322,17 @@
           c.beginPath();
           c.arc(tipX, tipY, 22, 0, Math.PI * 2);
           c.fill();
+
+          // Subtle scattering golden sparkler embers around active drawing tip
+          for (let e = 0; e < 7; e++) {
+            const ang = (e / 7) * Math.PI * 2 + timeSec * 7.2 + Math.sin(e * 3.1);
+            const dist = 6 + ((timeSec * 42 + e * 9) % 20);
+            const ea = Math.max(0, 1 - dist / 26);
+            c.fillStyle = 'rgba(255, 234, 174, ' + (ea * 0.9).toFixed(3) + ')';
+            c.beginPath();
+            c.arc(tipX + Math.cos(ang) * dist, tipY + Math.sin(ang) * dist, 1.4 + ea, 0, Math.PI * 2);
+            c.fill();
+          }
         }
 
         if (progress > 0.92) {

@@ -64,7 +64,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      touch-action: manipulation;
+      touch-action: none;
       cursor: default;
     }
 
@@ -1384,7 +1384,7 @@
       z-index: 17;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       padding: 4px 4px 4px 12px;
       border-radius: 10px;
       background: rgba(12, 18, 30, 0.92);
@@ -1395,6 +1395,31 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    .sparkler-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .sparkler-clear-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sparkler-clear-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .sparkler-done-btn {
@@ -1595,14 +1620,15 @@
 
       .hold-hands-pill,
       .sparkler-banner {
-        bottom: 132px;
-        font-size: 0.73rem;
+        bottom: 122px;
+        font-size: 0.72rem;
       }
 
       .sparkler-banner {
         max-width: calc(100vw - 24px);
-        white-space: normal;
-        text-align: left;
+        width: max-content;
+        white-space: nowrap;
+        flex-wrap: nowrap;
       }
 
       .music-dock {
@@ -1959,8 +1985,11 @@
 
   <!-- Sparkler Active Banner -->
   <div id="sparkler-banner" class="sparkler-banner" hidden>
-    <span>Đang cầm pháo bông · Kéo trên trời để vẽ</span>
-    <button id="btn-sparkler-done" class="sparkler-done-btn" type="button">Xong</button>
+    <span>Pháo bông · Kéo để vẽ</span>
+    <span class="sparkler-actions">
+      <button id="btn-sparkler-clear" class="sparkler-clear-btn" type="button">Xoá nét</button>
+      <button id="btn-sparkler-done" class="sparkler-done-btn" type="button">Xong</button>
+    </span>
   </div>
 
   <!-- Couple Photo Countdown & Shutter Flash -->
@@ -2317,6 +2346,7 @@
       const btnCouplePhoto = document.getElementById('btn-couple-photo');
       const btnHoldHands = document.getElementById('btn-hold-hands');
       const sparklerBanner = document.getElementById('sparkler-banner');
+      const btnSparklerClear = document.getElementById('btn-sparkler-clear');
       const btnSparklerDone = document.getElementById('btn-sparkler-done');
       const photoCountdownOverlay = document.getElementById('photo-countdown-overlay');
       const photoCountdownNum = document.getElementById('photo-countdown-num');
@@ -4088,22 +4118,25 @@
           }
         }
 
-        // 8b. Shared Sparkler Strokes & Particles
+        // 8b. Shared Sparkler Strokes, Particles & Live Starburst Tip
         if (!o.staticExport || o.includeLiveEffects) {
           c.save();
           c.lineCap = 'round';
+          c.lineJoin = 'round';
           for (let i = 0; i < sparkStrokes.length; i++) {
             const sp = sparkStrokes[i];
-            const a = Math.max(0, 1 - sp.life / sp.maxLife);
-            c.strokeStyle = 'rgba(255, 206, 112, ' + (a * 0.42).toFixed(3) + ')';
-            c.lineWidth = 6.5 * a;
+            const p = sp.life / sp.maxLife;
+            const a = p < 0.62 ? 1 : Math.max(0, 1 - (p - 0.62) / 0.38);
+            if (a <= 0.01) continue;
+            c.strokeStyle = 'rgba(255, 206, 112, ' + (a * 0.44).toFixed(3) + ')';
+            c.lineWidth = Math.max(1.5, 7.0 * a);
             c.beginPath();
             c.moveTo(sp.x1 * width, sp.y1 * height);
             c.lineTo(sp.x2 * width, sp.y2 * height);
             c.stroke();
 
-            c.strokeStyle = 'rgba(255, 250, 228, ' + (a * 0.92).toFixed(3) + ')';
-            c.lineWidth = 2.0 * a;
+            c.strokeStyle = 'rgba(255, 250, 228, ' + (a * 0.94).toFixed(3) + ')';
+            c.lineWidth = Math.max(0.8, 2.2 * a);
             c.beginPath();
             c.moveTo(sp.x1 * width, sp.y1 * height);
             c.lineTo(sp.x2 * width, sp.y2 * height);
@@ -4115,6 +4148,19 @@
             c.fillStyle = 'rgba(255, 232, 168, ' + (a * 0.95).toFixed(3) + ')';
             c.beginPath();
             c.arc(pt.x * width, pt.y * height, pt.r * a, 0, Math.PI * 2);
+            c.fill();
+          }
+          if (!o.staticExport && state.sparklerMode && isDrawingSparkler) {
+            const tx = sparkTipX * width;
+            const ty = sparkTipY * height;
+            const pulse = 0.85 + 0.15 * Math.sin(timeSec * 36);
+            const tipGlow = c.createRadialGradient(tx, ty, 1, tx, ty, 24 * pulse);
+            tipGlow.addColorStop(0, 'rgba(255, 255, 244, 0.98)');
+            tipGlow.addColorStop(0.35, 'rgba(255, 214, 128, 0.65)');
+            tipGlow.addColorStop(1, 'rgba(255, 190, 90, 0)');
+            c.fillStyle = tipGlow;
+            c.beginPath();
+            c.arc(tx, ty, 24 * pulse, 0, Math.PI * 2);
             c.fill();
           }
           c.restore();
@@ -4522,21 +4568,22 @@
         SoundEngine.playStarSwipe();
       }
 
-      function addSparkSegment(x1, y1, x2, y2) {
-        sparkStrokes.push({ x1, y1, x2, y2, life: 0, maxLife: 3.4 });
-        if (sparkStrokes.length > 340) sparkStrokes.shift();
-        for (let i = 0; i < 3; i++) {
+      function addSparkSegment(x1, y1, x2, y2, particleCount) {
+        sparkStrokes.push({ x1, y1, x2, y2, life: 0, maxLife: 6.5 });
+        if (sparkStrokes.length > 900) sparkStrokes.shift();
+        const count = particleCount != null ? particleCount : 2;
+        for (let i = 0; i < count; i++) {
           sparkParticles.push({
             x: x2,
             y: y2,
             vx: (Math.random() - 0.5) * 0.09,
             vy: -0.02 + (Math.random() - 0.5) * 0.08,
             life: 0,
-            maxLife: 0.45 + Math.random() * 0.4,
-            r: 1.6 + Math.random() * 2.0
+            maxLife: 0.45 + Math.random() * 0.45,
+            r: 1.5 + Math.random() * 2.0
           });
         }
-        if (sparkParticles.length > 220) sparkParticles.splice(0, sparkParticles.length - 220);
+        if (sparkParticles.length > 320) sparkParticles.splice(0, sparkParticles.length - 320);
       }
 
       // Unified Scene Gesture Handler (Sparkler Draw + Swipe Shooting Star + Tap Char/Lantern/Sky)
@@ -4546,6 +4593,36 @@
       let ptrLastX = 0;
       let ptrLastY = 0;
       let lastSparkSendMs = 0;
+      let isDrawingSparkler = false;
+      let sparkTipX = 0;
+      let sparkTipY = 0;
+      let pendingSparkBatch = [];
+
+      function queueSparkSegment(x1, y1, x2, y2, particleCount) {
+        addSparkSegment(x1, y1, x2, y2, particleCount);
+        pendingSparkBatch.push([
+          Number(x1.toFixed(4)),
+          Number(y1.toFixed(4)),
+          Number(x2.toFixed(4)),
+          Number(y2.toFixed(4))
+        ]);
+      }
+
+      function flushSparkBatch(force) {
+        if (pendingSparkBatch.length === 0) return;
+        const nowMs = performance.now();
+        if (!force && nowMs - lastSparkSendMs < 32) return;
+        lastSparkSendMs = nowMs;
+        MultiplayerEngine.sendSparkBatch(pendingSparkBatch);
+        pendingSparkBatch = [];
+      }
+
+      function clearAllSparkler() {
+        sparkStrokes.length = 0;
+        sparkParticles.length = 0;
+        pendingSparkBatch = [];
+        isDrawingSparkler = false;
+      }
 
       canvas.addEventListener('pointerdown', (e) => {
         if (e.button && e.button !== 0) return;
@@ -4555,7 +4632,16 @@
         ptrLastX = e.clientX;
         ptrLastY = e.clientY;
         if (state.sparklerMode) {
+          e.preventDefault();
           dismissHint();
+          isDrawingSparkler = true;
+          const sx = e.clientX / Math.max(1, viewW);
+          const sy = e.clientY / Math.max(1, viewH);
+          sparkTipX = sx;
+          sparkTipY = sy;
+          queueSparkSegment(sx, sy, sx + 0.0005, sy + 0.0005, 5);
+          SoundEngine.playSparkTick();
+          flushSparkBatch(false);
           if (canvas.setPointerCapture) {
             try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
           }
@@ -4563,21 +4649,33 @@
       });
 
       canvas.addEventListener('pointermove', (e) => {
-        if (state.sparklerMode && e.pointerId === scenePtrId) {
-          const x1 = ptrLastX / Math.max(1, viewW);
-          const y1 = ptrLastY / Math.max(1, viewH);
-          const x2 = e.clientX / Math.max(1, viewW);
-          const y2 = e.clientY / Math.max(1, viewH);
-          if (Math.hypot(e.clientX - ptrLastX, e.clientY - ptrLastY) >= 4) {
-            addSparkSegment(x1, y1, x2, y2);
+        if (state.sparklerMode) {
+          canvas.style.cursor = 'crosshair';
+          if (e.pointerId !== scenePtrId || !isDrawingSparkler) return;
+          e.preventDefault();
+          const distPx = Math.hypot(e.clientX - ptrLastX, e.clientY - ptrLastY);
+          const nx = e.clientX / Math.max(1, viewW);
+          const ny = e.clientY / Math.max(1, viewH);
+          sparkTipX = nx;
+          sparkTipY = ny;
+          if (distPx >= 3) {
+            const x1 = ptrLastX / Math.max(1, viewW);
+            const y1 = ptrLastY / Math.max(1, viewH);
+            const steps = distPx > 22 ? Math.min(8, Math.ceil(distPx / 12)) : 1;
+            let px = x1;
+            let py = y1;
+            for (let s = 1; s <= steps; s++) {
+              const t = s / steps;
+              const ix = x1 + (nx - x1) * t;
+              const iy = y1 + (ny - y1) * t;
+              queueSparkSegment(px, py, ix, iy, s === steps ? 2 : 1);
+              px = ix;
+              py = iy;
+            }
             SoundEngine.playSparkTick();
             ptrLastX = e.clientX;
             ptrLastY = e.clientY;
-            const nowMs = performance.now();
-            if (nowMs - lastSparkSendMs >= 32) {
-              lastSparkSendMs = nowMs;
-              MultiplayerEngine.sendSpark(x1, y1, x2, y2);
-            }
+            flushSparkBatch(false);
           }
           return;
         }
@@ -4586,7 +4684,7 @@
         const shouldPointer = Boolean(hit);
         if (shouldPointer !== pointerHoverLantern) {
           pointerHoverLantern = shouldPointer;
-          canvas.style.cursor = shouldPointer ? 'pointer' : (state.sparklerMode ? 'crosshair' : 'default');
+          canvas.style.cursor = shouldPointer ? 'pointer' : 'default';
         }
       });
 
@@ -4596,7 +4694,11 @@
         const startY = ptrStartY;
         scenePtrId = null;
 
-        if (state.sparklerMode) return;
+        if (state.sparklerMode) {
+          isDrawingSparkler = false;
+          flushSparkBatch(true);
+          return;
+        }
 
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -4639,7 +4741,13 @@
       });
 
       canvas.addEventListener('pointercancel', (e) => {
-        if (e.pointerId === scenePtrId) scenePtrId = null;
+        if (e.pointerId === scenePtrId) {
+          scenePtrId = null;
+          if (isDrawingSparkler) {
+            isDrawingSparkler = false;
+            flushSparkBatch(true);
+          }
+        }
       });
 
       // =========================================================================
@@ -5453,6 +5561,15 @@
           send({ type: 'spark', x1, y1, x2, y2, role: state.role });
         }
 
+        function sendSparkBatch(segs) {
+          if (!Array.isArray(segs) || segs.length === 0) return;
+          send({ type: 'spark-batch', segs, role: state.role });
+        }
+
+        function sendSparkClear() {
+          send({ type: 'spark-clear' });
+        }
+
         function sendShootStar(x, y, vx, vy) {
           send({ type: 'shoot-star', x, y, vx, vy, role: state.role });
         }
@@ -5570,8 +5687,17 @@
             state.partnerSparklerMode = Boolean(msg.active);
           } else if (msg.type === 'spark') {
             if (typeof msg.x1 === 'number' && typeof msg.y1 === 'number' && typeof msg.x2 === 'number' && typeof msg.y2 === 'number') {
-              addSparkSegment(msg.x1, msg.y1, msg.x2, msg.y2);
+              addSparkSegment(msg.x1, msg.y1, msg.x2, msg.y2, 2);
             }
+          } else if (msg.type === 'spark-batch' && Array.isArray(msg.segs)) {
+            for (let i = 0; i < msg.segs.length; i++) {
+              const seg = msg.segs[i];
+              if (Array.isArray(seg) && seg.length === 4) {
+                addSparkSegment(seg[0], seg[1], seg[2], seg[3], i === msg.segs.length - 1 ? 2 : 1);
+              }
+            }
+          } else if (msg.type === 'spark-clear') {
+            clearAllSparkler();
           } else if (msg.type === 'shoot-star') {
             if (typeof msg.x === 'number' && typeof msg.y === 'number' && typeof msg.vx === 'number' && typeof msg.vy === 'number') {
               spawnSwipeShootingStar(msg.x, msg.y, msg.vx, msg.vy);
@@ -5942,6 +6068,8 @@
           sendHandState,
           sendSparklerMode,
           sendSpark,
+          sendSparkBatch,
+          sendSparkClear,
           sendShootStar,
           sendDoubleInvite,
           sendDoubleWish,
@@ -6089,6 +6217,11 @@
       window.addEventListener('blur', () => {
         keysDown.clear();
         resetJoystick();
+        if (isDrawingSparkler) {
+          isDrawingSparkler = false;
+          flushSparkBatch(true);
+        }
+        scenePtrId = null;
       });
 
       // UI Events for Emote, Multiplayer & Voice
@@ -6238,13 +6371,21 @@
         state.sparklerMode = Boolean(active);
         if (state.sparklerMode) {
           state.coopTrayOpen = false;
-          showToast('Kéo tay/chuột trên bầu trời để vẽ tia lửa pháo bông', 2800);
+          dismissHint();
+          toastEl.classList.remove('show');
+        } else {
+          isDrawingSparkler = false;
+          flushSparkBatch(true);
         }
         MultiplayerEngine.sendSparklerMode(state.sparklerMode);
         updateCoopUI();
       }
 
       btnSparklerToggle.addEventListener('click', () => setSparklerMode(!state.sparklerMode));
+      btnSparklerClear.addEventListener('click', () => {
+        clearAllSparkler();
+        MultiplayerEngine.sendSparkClear();
+      });
       btnSparklerDone.addEventListener('click', () => setSparklerMode(false));
 
       // #6 Synced Couple Photo 3-2-1
