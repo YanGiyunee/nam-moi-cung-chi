@@ -15,13 +15,15 @@
       --surface-glass: rgba(12, 18, 32, 0.78);
       --surface-glass-strong: rgba(11, 17, 30, 0.9);
       --surface-modal-dark: #101726;
-      --border-subtle: rgba(246, 241, 231, 0.14);
+      --border-subtle: rgba(246, 241, 231, 0.10);
       --border-brass: rgba(214, 178, 110, 0.36);
       --ivory: #f6f1e7;
-      --ivory-muted: #c9d1dc;
+      --ivory-muted: #b8c2d0;
       --brass: #d6b26e;
-      --brass-bright: #ebd096;
+      --brass-bright: #e2c282;
       --brass-ink: #17120a;
+      --positive: #4cc38a;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --amber: #e2a457;
       --terracotta: #9c4a32;
       --terracotta-hover: #b0563c;
@@ -93,17 +95,17 @@
     .top-title {
       font-family: var(--font-serif);
       font-size: clamp(1.38rem, 3.2vw, 2.15rem);
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.18;
-      letter-spacing: -0.012em;
+      letter-spacing: -0.015em;
       color: var(--ivory);
-      text-shadow: 0 2px 18px rgba(4, 8, 16, 0.72);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      text-shadow: 0 2px 16px rgba(4, 8, 16, 0.68);
+      transition: opacity 320ms var(--ease), transform 320ms var(--ease);
     }
 
     .top-title.celebrate {
       color: #f9ebd0;
-      text-shadow: 0 2px 24px rgba(226, 174, 92, 0.45), 0 2px 14px rgba(4, 8, 16, 0.75);
+      text-shadow: 0 2px 16px rgba(4, 8, 16, 0.72);
     }
 
     .top-subtitle {
@@ -122,7 +124,7 @@
 
     /* Countdown Pill */
     .countdown-wrap {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       justify-content: center;
       pointer-events: auto;
@@ -131,19 +133,20 @@
     .countdown-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 12px 6px 14px;
-      border-radius: 999px;
+      gap: 12px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
       background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
       font-size: 0.78rem;
       line-height: 1;
       color: var(--ivory);
       white-space: nowrap;
-      transition: border-color 0.35s ease, background 0.35s ease;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
     }
 
     .countdown-pill.is-new-year {
@@ -191,24 +194,26 @@
     /* Top-right Theme Switcher */
     .theme-switcher {
       position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      right: max(18px, env(safe-area-inset-right));
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
       z-index: 14;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 8px;
-      border-radius: 999px;
+      gap: 4px;
+      padding: 4px 8px;
+      height: 32px;
+      border-radius: 10px;
       background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .theme-dot-btn {
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: 1.5px solid transparent;
       background: transparent;
@@ -216,11 +221,11 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 150ms var(--ease);
     }
 
     .theme-dot-btn:hover {
-      transform: scale(1.08);
+      border-color: rgba(246, 241, 231, 0.4);
     }
 
     .theme-dot-btn.active {
@@ -237,102 +242,97 @@
     /* Top-left Multiplayer & Voice Controls */
     .top-left-bar {
       position: fixed;
-      top: max(18px, env(safe-area-inset-top));
-      left: max(18px, env(safe-area-inset-left));
+      top: max(16px, env(safe-area-inset-top));
+      left: max(16px, env(safe-area-inset-left));
       z-index: 14;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .hud-pill-btn {
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      height: 34px;
-      border-radius: 999px;
+      gap: 8px;
+      padding: 0 12px;
+      height: 32px;
+      border-radius: 10px;
       background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       color: var(--ivory);
       font-family: var(--font-sans);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
       line-height: 1;
       white-space: nowrap;
       cursor: pointer;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.24);
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
     }
 
     .hud-pill-btn:hover {
-      border-color: rgba(246, 241, 231, 0.3);
+      border-color: rgba(246, 241, 231, 0.22);
       background: rgba(18, 26, 44, 0.9);
     }
 
+    .hud-pill-btn:active {
+      transform: scale(0.98);
+    }
+
     .mp-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: rgba(201, 209, 220, 0.45);
+      background: rgba(184, 194, 208, 0.45);
       flex-shrink: 0;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
+      transition: background-color 180ms var(--ease);
     }
 
     .hud-pill-btn.is-waiting .mp-dot {
       background: var(--brass);
-      animation: dotPulse 1.5s ease-in-out infinite;
     }
 
     .hud-pill-btn.is-connected {
-      border-color: rgba(214, 178, 110, 0.48);
+      border-color: rgba(214, 178, 110, 0.36);
     }
 
     .hud-pill-btn.is-connected .mp-dot {
-      background: #84d39d;
-      box-shadow: 0 0 8px rgba(132, 211, 157, 0.75);
+      background: var(--positive);
     }
 
     .hud-pill-btn.voice-live {
-      border-color: rgba(132, 211, 157, 0.62);
+      border-color: rgba(76, 195, 138, 0.48);
       color: #dcf7e4;
       background: rgba(18, 42, 34, 0.84);
-      box-shadow: 0 0 14px rgba(132, 211, 157, 0.18), 0 8px 22px rgba(0, 0, 0, 0.24);
     }
 
     .hud-pill-btn.voice-speaking {
-      border-color: var(--brass-bright);
-      box-shadow: 0 0 16px rgba(235, 208, 150, 0.42), 0 8px 22px rgba(0, 0, 0, 0.26);
+      border-color: var(--brass);
     }
 
     .hud-pill-btn.voice-muted {
-      border-color: rgba(217, 122, 99, 0.45);
+      border-color: rgba(217, 122, 99, 0.42);
       color: #f4cdc3;
     }
 
     .hud-pill-btn .icon-svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    @keyframes dotPulse {
-      0%, 100% { opacity: 0.45; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.12); }
+      width: 15px;
+      height: 15px;
     }
 
     /* Bottom Dock & Controls */
     .bottom-chrome {
       position: fixed;
-      left: max(18px, env(safe-area-inset-left));
-      right: max(18px, env(safe-area-inset-right));
+      left: max(16px, env(safe-area-inset-left));
+      right: max(16px, env(safe-area-inset-right));
       bottom: max(16px, env(safe-area-inset-bottom));
       z-index: 14;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
     }
 
@@ -374,10 +374,10 @@
       height: 88px;
       border-radius: 50%;
       background: rgba(10, 16, 28, 0.56);
-      border: 1px solid rgba(214, 178, 110, 0.34);
+      border: 1px solid var(--border-subtle);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 0 18px rgba(214, 178, 110, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -436,23 +436,24 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: nowrap;
     }
 
-    /* Music & Ambience Dock */
+    /* Music & Ambience Dock (nested radius: 12 - 4 = 8) */
     .music-dock {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px 4px 4px;
-      border-radius: 999px;
+      padding: 4px;
+      height: 36px;
+      border-radius: 12px;
       background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
       max-width: 196px;
     }
 
@@ -460,34 +461,34 @@
       appearance: none;
       width: 28px;
       height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(214, 178, 110, 0.25);
+      border-radius: 8px;
+      border: 1px solid transparent;
       background: rgba(255, 255, 255, 0.06);
-      color: var(--brass-bright);
+      color: var(--ivory);
       cursor: pointer;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
     }
 
     .music-dock-toggle:hover {
-      background: rgba(214, 178, 110, 0.16);
-      border-color: var(--border-brass);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-subtle);
     }
 
     .btn-emote {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 50%;
-      color: #f3c4b6;
-      border-color: rgba(235, 178, 162, 0.34);
+      border-radius: 10px;
+      color: var(--ivory-muted);
+      border-color: var(--border-subtle);
     }
 
     .btn-emote:hover:not(:disabled) {
-      border-color: rgba(243, 196, 182, 0.65);
-      color: #ffe2d9;
+      border-color: rgba(246, 241, 231, 0.24);
+      color: #f3c4b6;
     }
 
     .btn-compact {
@@ -564,30 +565,30 @@
       background: var(--surface-glass);
       color: var(--ivory);
       font-family: var(--font-sans);
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      padding: 9px 15px;
-      border-radius: 999px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       white-space: nowrap;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 140ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: rgba(246, 241, 231, 0.28);
+      border-color: rgba(246, 241, 231, 0.24);
       background: rgba(18, 26, 44, 0.9);
     }
 
     .btn:active:not(:disabled) {
-      transform: translateY(0);
+      transform: scale(0.98);
     }
 
     .btn:disabled {
@@ -597,15 +598,15 @@
 
     .btn-brass {
       background: var(--brass);
-      border-color: rgba(244, 224, 178, 0.45);
+      border-color: var(--brass);
       color: var(--brass-ink);
-      font-weight: 600;
-      box-shadow: 0 10px 26px rgba(214, 178, 110, 0.22), 0 6px 18px rgba(0, 0, 0, 0.32);
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.32);
     }
 
     .btn-brass:hover:not(:disabled) {
       background: var(--brass-bright);
-      border-color: rgba(255, 242, 210, 0.65);
+      border-color: var(--brass-bright);
       color: var(--brass-ink);
     }
 
@@ -687,18 +688,18 @@
 
     .toast-action {
       appearance: none;
-      border: 1px solid var(--border-brass);
-      background: rgba(214, 178, 110, 0.16);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--brass-bright);
       font-family: var(--font-sans);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.16s ease, color 0.16s ease;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
     }
 
     .toast-action:hover {
@@ -882,11 +883,11 @@
 
     .note-tag-pill {
       display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
+      padding: 4px 8px;
+      border-radius: 6px;
       background: #ebe0cc;
       color: #7d3e2b;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 500;
     }
 
@@ -1028,16 +1029,16 @@
 
     .tag-pill {
       appearance: none;
-      border: 1px solid rgba(246, 241, 231, 0.15);
+      border: 1px solid var(--border-subtle);
       background: rgba(255, 255, 255, 0.04);
       color: var(--ivory-muted);
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 999px;
+      padding: 4px 12px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     }
 
     .tag-pill:hover {
@@ -1092,11 +1093,12 @@
     .hold-btn-fill {
       position: absolute;
       inset: 0;
-      width: 0%;
-      background: linear-gradient(90deg, #b87c36 0%, #d9a756 60%, #f2cf83 100%);
-      opacity: 0.92;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: var(--brass);
+      opacity: 0.94;
       pointer-events: none;
-      transition: width 0.04s linear;
     }
 
     .hold-btn-label {
@@ -1273,21 +1275,21 @@
       cursor: pointer;
     }
 
-    /* Collapsible Co-op Tray */
+    /* Collapsible Co-op Tray (nested radius: 12 - 4 = 8) */
     .coop-tray {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 6px;
-      border-radius: 999px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
       background: var(--surface-glass-strong);
-      border: 1px solid rgba(214, 178, 110, 0.28);
+      border: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.36);
       transform-origin: bottom right;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
     }
 
     .coop-tray[hidden] {
@@ -1296,42 +1298,43 @@
 
     .coop-pill {
       appearance: none;
-      border: 1px solid rgba(246, 241, 231, 0.12);
+      border: 1px solid transparent;
       background: rgba(255, 255, 255, 0.04);
       color: var(--ivory);
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 999px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      gap: 4px;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     }
 
     .coop-pill:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(214, 178, 110, 0.42);
+      background: rgba(255, 255, 255, 0.10);
+      border-color: var(--border-subtle);
     }
 
     .coop-pill.active {
-      background: rgba(214, 178, 110, 0.22);
+      background: rgba(214, 178, 110, 0.18);
       border-color: var(--brass);
       color: var(--brass-bright);
     }
 
     .btn-coop-toggle {
-      padding: 8px 12px;
+      padding: 0 12px;
       font-size: 0.78rem;
-      height: 38px;
-      border-color: rgba(214, 178, 110, 0.3);
+      height: 40px;
+      border-color: var(--border-subtle);
     }
 
     .btn-coop-toggle.active {
-      background: rgba(214, 178, 110, 0.2);
+      background: rgba(214, 178, 110, 0.18);
       border-color: var(--brass);
       color: var(--brass-bright);
     }
@@ -1346,30 +1349,31 @@
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(24, 22, 34, 0.88);
-      border: 1px solid rgba(235, 208, 150, 0.56);
-      color: #f9ebd0;
+      gap: 8px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: rgba(16, 22, 34, 0.90);
+      border: 1px solid rgba(214, 178, 110, 0.42);
+      color: var(--ivory);
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.36);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
     }
 
     .hold-hands-pill:hover {
-      background: rgba(44, 34, 26, 0.94);
-      transform: translateX(-50%) translateY(-1px);
+      background: rgba(28, 34, 48, 0.94);
     }
 
     .hold-hands-pill.is-holding {
-      background: rgba(214, 178, 110, 0.26);
-      border-color: var(--brass-bright);
+      background: rgba(214, 178, 110, 0.22);
+      border-color: var(--brass);
+      color: #f9ebd0;
     }
 
     .sparkler-banner {
@@ -1380,29 +1384,30 @@
       z-index: 17;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 8px 6px 14px;
-      border-radius: 999px;
-      background: rgba(12, 18, 30, 0.9);
-      border: 1px solid rgba(235, 208, 150, 0.46);
-      color: #f7e8ca;
-      font-size: 0.76rem;
+      gap: 12px;
+      padding: 4px 4px 4px 12px;
+      border-radius: 10px;
+      background: rgba(12, 18, 30, 0.92);
+      border: 1px solid var(--border-subtle);
+      color: var(--ivory);
+      font-size: 0.75rem;
       white-space: nowrap;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.36);
     }
 
     .sparkler-done-btn {
       appearance: none;
-      border: 1px solid rgba(235, 208, 150, 0.5);
+      border: 1px solid var(--brass);
       background: var(--brass);
       color: var(--brass-ink);
       font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
@@ -1452,10 +1457,10 @@
     .photo-countdown-num {
       font-family: var(--font-serif);
       font-size: clamp(5rem, 16vw, 8.5rem);
-      font-weight: 600;
+      font-weight: 500;
       color: #fff6e2;
-      text-shadow: 0 0 38px rgba(235, 198, 120, 0.75), 0 8px 28px rgba(0, 0, 0, 0.65);
-      animation: countPop 0.9s ease forwards;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+      animation: countPop 0.9s var(--ease) forwards;
     }
 
     @keyframes countPop {
@@ -1710,7 +1715,7 @@
 
   <div class="bottom-chrome">
     <div id="hint-pill" class="hint-pill">
-      Dùng joystick để dạo bên bờ hồ, chạm đèn trời đọc lời nhắn, hoặc bấm "Cùng nhau" để kết nối &amp; nói chuyện.
+      Dùng joystick để dạo bên bờ hồ, chạm đèn trời đọc lời nhắn, hoặc bấm "Cùng nhau" để kết nối &amp; nói chuyện
     </div>
 
     <div class="bottom-bar">
@@ -4708,7 +4713,7 @@
         updateHeaderAndCountdown();
         if (state.isPreviewNewYear) {
           triggerCelebrationWave();
-          showToast('Chúc mừng năm mới 2027, ' + state.to + '.', 3400);
+          showToast('Chúc mừng năm mới 2027, ' + state.to, 3400);
         }
       });
 
@@ -4809,7 +4814,7 @@
         syncChiLanternNodes(false);
         MultiplayerEngine.sendWishDelete(removed.id);
         closeModal(chiWishModal);
-        showToast('Đã thu lại chiếc đèn khỏi bầu trời.', 2400);
+        showToast('Đã thu lại chiếc đèn khỏi bầu trời', 2400);
       });
 
       // =========================================================================
@@ -4836,12 +4841,12 @@
 
       function updateHoldUI() {
         const pct = Math.max(0, Math.min(1, holdProgress));
-        holdBtnFill.style.width = (pct * 100).toFixed(1) + '%';
+        holdBtnFill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
         holdRingFg.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - pct)).toFixed(2);
         btnHoldLight.classList.toggle('is-warm', pct > 0.56);
         btnHoldLight.classList.toggle('holding', isHolding);
         if (pct >= 1) {
-          holdBtnText.textContent = 'Đèn đã sáng ấm!';
+          holdBtnText.textContent = 'Đèn đã sáng ấm';
         } else if (isHolding) {
           holdBtnText.textContent = 'Đang thắp ấm… ' + Math.round(pct * 100) + '%';
         } else {
@@ -4983,7 +4988,7 @@
         wishInput.value = '';
         wishCounter.textContent = '0 / 200';
         closeModal(wishModal);
-        showToast('Điều ước đã bay lên trời 2027.', 5200, 'Lưu ảnh kỷ niệm', () => {
+        showToast('Điều ước đã bay lên trời 2027', 5200, 'Lưu ảnh kỷ niệm', () => {
           renderAndDownloadKeepsake(wish);
         });
       }
@@ -5237,9 +5242,9 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast('Đã lưu ảnh kỷ niệm ' + fileName + '.', 2800);
+          showToast('Đã lưu ảnh kỷ niệm ' + fileName, 2800);
         } catch (_) {
-          showToast('Không thể xuất ảnh trên trình duyệt này.', 2800);
+          showToast('Không thể xuất ảnh trên trình duyệt này', 2800);
         }
       }
 
@@ -5608,7 +5613,7 @@
               });
               SoundEngine.playMidnightBloom();
               if (doubleLanternModal.classList.contains('open')) closeModal(doubleLanternModal);
-              showToast('Chiếc đèn đôi 2027 của hai đứa đã bay lên trời.', 5000, 'Lưu ảnh kỷ niệm', () => {
+              showToast('Chiếc đèn đôi 2027 của hai đứa đã bay lên trời', 5000, 'Lưu ảnh kỷ niệm', () => {
                 renderAndDownloadKeepsake(dw);
               });
             }
@@ -5851,7 +5856,7 @@
           state.mpStatus = 'solo';
           syncCharacterVisibility(false);
           updateMpUI();
-          if (notifyUser) showToast('Đã rời phòng chung.', 2200);
+          if (notifyUser) showToast('Đã rời phòng chung', 2200);
         }
 
         async function toggleVoice() {
@@ -5921,7 +5926,7 @@
           state.localSpeaking = 0;
           sendVoiceState();
           updateMpUI();
-          showToast('Đã tắt hẳn voice chat.', 2200);
+          showToast('Đã tắt hẳn voice chat', 2200);
         }
 
         return {
@@ -6145,7 +6150,7 @@
         const shareStr = url.toString();
         try {
           await navigator.clipboard.writeText(shareStr);
-          showToast('Đã sao chép link phòng cho ' + getRoleDisplayName(partnerRole) + '.', 2800);
+          showToast('Đã sao chép link phòng cho ' + getRoleDisplayName(partnerRole), 2800);
         } catch (_) {
           showToast('Link phòng: ' + shareStr, 5200);
         }
@@ -6196,10 +6201,10 @@
           local.sitting = false;
           spawnHeartEmote(state.role, 2);
           SoundEngine.playLanternTap();
-          showToast('Đã nắm tay nhau đi dạo.', 2400);
+          showToast('Đã nắm tay nhau đi dạo', 2400);
         } else {
           state.handLeader = null;
-          showToast('Đã buông tay.', 1800);
+          showToast('Đã buông tay', 1800);
         }
         updateCoopUI();
         if (sendPacket) MultiplayerEngine.sendHandState(state.holdingHands, state.handLeader);
@@ -6219,7 +6224,7 @@
         local.sitting = !local.sitting;
         if (local.sitting) {
           local.depth = 0.24;
-          showToast('Ngồi ngắm mặt hồ một chút nhé.', 2000);
+          showToast('Ngồi ngắm mặt hồ một chút nhé', 2000);
         }
         MultiplayerEngine.sendPos(local);
         updateCoopUI();
@@ -6233,7 +6238,7 @@
         state.sparklerMode = Boolean(active);
         if (state.sparklerMode) {
           state.coopTrayOpen = false;
-          showToast('Kéo tay/chuột trên bầu trời để vẽ tia lửa pháo bông.', 2800);
+          showToast('Kéo tay/chuột trên bầu trời để vẽ tia lửa pháo bông', 2800);
         }
         MultiplayerEngine.sendSparklerMode(state.sparklerMode);
         updateCoopUI();
@@ -6304,13 +6309,13 @@
         doubleStatusChiTxt.textContent = chiHolding ? 'Đang giữ…' : 'Chờ giữ';
 
         const pct = Math.max(0, Math.min(1, doubleProgress));
-        doubleHoldFill.style.width = (pct * 100).toFixed(1) + '%';
+        doubleHoldFill.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
         doubleHoldRing.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - pct)).toFixed(2);
         btnDoubleHold.classList.toggle('is-warm', pct > 0.56);
         btnDoubleHold.classList.toggle('holding', state.localDoubleHolding);
 
         if (pct >= 1) {
-          doubleHoldText.textContent = 'Đèn đôi đã cất cánh!';
+          doubleHoldText.textContent = 'Đèn đôi đã bay lên';
         } else if (state.localDoubleHolding && state.partnerConnected && !state.partnerDoubleHolding) {
           doubleHoldText.textContent = 'Đang chờ ' + getRoleDisplayName(state.role === 'chi' ? 'giang' : 'chi') + ' cùng giữ…';
         } else if (state.localDoubleHolding) {
@@ -6355,7 +6360,7 @@
           try { navigator.vibrate([28, 42, 42]); } catch (_) {}
         }
         closeModal(doubleLanternModal);
-        showToast('Chiếc đèn đôi 2027 của hai đứa đã bay lên trời.', 5200, 'Lưu ảnh kỷ niệm', () => {
+        showToast('Chiếc đèn đôi 2027 của hai đứa đã bay lên trời', 5200, 'Lưu ảnh kỷ niệm', () => {
           renderAndDownloadKeepsake(dw);
         });
       }
@@ -6436,7 +6441,7 @@
         requestAnimationFrame(() => resizeDoublePreview());
         if (sendInvite && state.partnerConnected) {
           MultiplayerEngine.sendDoubleInvite(doubleWishInput.value.trim());
-          showToast('Đã gửi lời rủ thắp đèn đôi sang ' + getRoleDisplayName(state.role === 'chi' ? 'giang' : 'chi') + '.', 2800);
+          showToast('Đã gửi lời rủ thắp đèn đôi sang ' + getRoleDisplayName(state.role === 'chi' ? 'giang' : 'chi'), 2800);
         }
       }
 
